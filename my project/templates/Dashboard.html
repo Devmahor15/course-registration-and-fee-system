@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .welcome-bar {
+        background: linear-gradient(135deg, var(--bg2) 0%, rgba(201,168,76,0.08) 100%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .welcome-bar h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+    }
+
+    .welcome-bar h2 span { color: var(--gold); }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .action-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+        display: block;
+    }
+
+    .action-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .action-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+
+    .action-card h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+    }
+
+    .action-card p { color: var(--text2); font-size: 0.8rem; }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .info-item { margin-bottom: 1rem; }
+    .info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text2); margin-bottom: 0.25rem; }
+    .info-value { font-size: 0.95rem; font-weight: 500; }
+
+    @media(max-width:600px) { .info-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-bar">
+    <div>
+        <h2>Hello, <span>{{ user.name }}</span> 👋</h2>
+        <p class="text-muted mt-1">Welcome to your student dashboard</p>
+    </div>
+    <a href="/profile" class="btn btn-outline">Edit Profile</a>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <a href="/skill_test_select" class="action-card">
+        <div class="action-icon">🧪</div>
+        <h3>Skill Test</h3>
+        <p>Take assessment to find your level</p>
+    </a>
+    <a href="/course_registration" class="action-card">
+        <div class="action-icon">📋</div>
+        <h3>Course Registration</h3>
+        <p>Register for your program</p>
+    </a>
+    <a href="/payment" class="action-card">
+        <div class="action-icon">💳</div>
+        <h3>Pay Fees</h3>
+        <p>Complete your fee payment</p>
+    </a>
+    <a href="/fee_receipt" class="action-card">
+        <div class="action-icon">🧾</div>
+        <h3>Fee Receipt</h3>
+        <p>View/print payment receipt</p>
+    </a>
+    <a href="/my_courses" class="action-card">
+        <div class="action-icon">🎓</div>
+        <h3>My Courses</h3>
+        <p>View registered courses</p>
+    </a>
+</div>
+
+<div class="grid-2">
+    <!-- Registration Status -->
+    <div class="card">
+        <div class="card-title">📋 Registration Status</div>
+        {% if registration %}
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Course</div>
+                <div class="info-value">{{ registration['course'] }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Branch</div>
+                <div class="info-value">{{ registration['branch'] }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Fee</div>
+                <div class="info-value text-gold">₹{{ "{:,}".format(registration['fee']) }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Status</div>
+                <div class="info-value">
+                    {% if registration['status'] == 'Paid' %}
+                        <span class="badge badge-success">✅ Paid</span>
+                    {% else %}
+                        <span class="badge badge-warning">⏳ Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted">You haven't registered for any course yet.</p>
+        <a href="/course_registration" class="btn btn-primary mt-2">Register Now</a>
+        {% endif %}
+    </div>
+
+    <!-- Skill Test Status -->
+    <div class="card">
+        <div class="card-title">🧪 Last Skill Test</div>
+        {% if skill %}
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Course</div>
+                <div class="info-value">{{ skill['course'] }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Score</div>
+                <div class="info-value text-gold">{{ skill['score'] }} / 100</div>
+            </div>
+        </div>
+        <div class="info-item mt-2">
+            <div class="info-label">Recommendation</div>
+            <div class="info-value" style="font-size:0.9rem;">{{ skill['recommendation'] }}</div>
+        </div>
+        {% else %}
+        <p class="text-muted">You haven't taken a skill test yet.</p>
+        <a href="/skill_test_select" class="btn btn-primary mt-2">Take Test</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

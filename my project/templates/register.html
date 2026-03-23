@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-wrap { max-width: 640px; margin: 2rem auto; }
+    .auth-header { text-align: center; margin-bottom: 2rem; }
+    .auth-header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    .auth-header p { color: var(--text2); font-size: 0.9rem; }
+    .auth-footer { text-align: center; margin-top: 1.5rem; color: var(--text2); font-size: 0.875rem; }
+    .auth-footer a { color: var(--gold); text-decoration: none; }
+    .password-hint { font-size: 0.75rem; color: var(--text2); margin-top: 0.35rem; }
+
+    .section-divider {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--gold);
+        font-weight: 700;
+        margin: 1.5rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .gender-options {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .gender-label {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.15s;
+    }
+
+    .gender-label:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+    .gender-label:has(input:checked) { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold); }
+    .gender-label input { accent-color: var(--gold); }
+
+    @media(max-width: 540px) {
+        .form-row { grid-template-columns: 1fr; }
+        .gender-options { flex-direction: column; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-header">
+        <h1>Create Account</h1>
+        <p>Fill in your details to begin the admission process</p>
+    </div>
+
+    <div class="card">
+        <form method="POST" action="/register">
+
+            <!-- Basic Info -->
+            <div class="section-divider">👤 Basic Information</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" name="name" class="form-control" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number *</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="10-digit number" maxlength="10" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Date of Birth *</label>
+                    <input type="date" name="dob" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Gender *</label>
+                    <div class="gender-options">
+                        <label class="gender-label">
+                            <input type="radio" name="gender" value="Male" required> Male
+                        </label>
+                        <label class="gender-label">
+                            <input type="radio" name="gender" value="Female"> Female
+                        </label>
+                        <label class="gender-label">
+                            <input type="radio" name="gender" value="Other"> Other
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Address *</label>
+                <textarea name="address" class="form-control" rows="2" placeholder="House No., Street, City, State, PIN" required></textarea>
+            </div>
+
+            <!-- Academic Info -->
+            <div class="section-divider">🎓 Academic Information</div>
+
+            <div class="form-group">
+                <label class="form-label">Highest Qualification *</label>
+                <select name="qualification" class="form-control" required>
+                    <option value="">-- Select Qualification --</option>
+                    <option value="10th">10th Pass</option>
+                    <option value="12th">12th Pass</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Graduation">Graduation (B.A / B.Sc / B.Com / B.Tech etc.)</option>
+                    <option value="Post Graduation">Post Graduation</option>
+                </select>
+            </div>
+
+            <!-- Account Info -->
+            <div class="section-divider">🔐 Account Credentials</div>
+
+            <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Password *</label>
+                    <input type="password" name="password" class="form-control" placeholder="Min 6 characters" required>
+                    <p class="password-hint">At least 6 characters</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password *</label>
+                    <input type="password" name="confirm_password" class="form-control" placeholder="Re-enter password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full mt-2">Register Now →</button>
+        </form>
+    </div>
+
+    <p class="auth-footer">
+        Already have an account? <a href="/login">Login here</a>
+    </p>
+</div>
+{% endblock %}

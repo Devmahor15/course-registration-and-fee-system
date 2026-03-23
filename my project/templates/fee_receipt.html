@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Fee Receipt{% endblock %}
+
+{% block extra_css %}
+<style>
+    .receipt-wrap { max-width: 640px; margin: 2rem auto; }
+
+    .receipt-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+
+    .receipt-header {
+        background: linear-gradient(135deg, #1a1a0a, #2a200a);
+        border-bottom: 2px solid var(--gold);
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .receipt-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin-bottom: 0.25rem;
+    }
+
+    .receipt-header p { color: var(--text2); font-size: 0.875rem; }
+
+    .receipt-body { padding: 2rem; }
+
+    .receipt-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(42,48,64,0.5);
+        font-size: 0.9rem;
+    }
+
+    .receipt-row:last-child { border-bottom: none; }
+    .receipt-label { color: var(--text2); }
+    .receipt-value { font-weight: 500; }
+
+    .receipt-total {
+        background: rgba(201,168,76,0.08);
+        border: 1px solid rgba(201,168,76,0.2);
+        border-radius: 8px;
+        padding: 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+    }
+
+    .receipt-total-label { font-weight: 600; font-size: 0.95rem; }
+    .receipt-total-amount {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.75rem;
+        color: var(--gold);
+    }
+
+    .receipt-footer {
+        border-top: 1px solid var(--border);
+        padding: 1.25rem 2rem;
+        text-align: center;
+        color: var(--text2);
+        font-size: 0.8rem;
+    }
+
+    @media print {
+        nav, footer, .btn-group, .flash-container { display: none !important; }
+        body { background: white; color: black; }
+        .receipt-card { border: 2px solid #333; }
+        .receipt-header { background: #f5f0e0 !important; }
+        .receipt-header h2 { color: #8b6914 !important; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="receipt-wrap">
+    <div class="page-header">
+        <h1>🧾 Fee Receipt</h1>
+        <p>Official payment confirmation</p>
+    </div>
+
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h2>EduPortal</h2>
+            <p>College Admission Management System</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--gold);">OFFICIAL FEE RECEIPT</p>
+        </div>
+
+        <div class="receipt-body">
+            <div class="receipt-row">
+                <span class="receipt-label">Receipt No.</span>
+                <span class="receipt-value text-gold">#REC-{{ payment['id'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Student Name</span>
+                <span class="receipt-value">{{ student['name'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Student ID</span>
+                <span class="receipt-value">#{{ student['id'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Email</span>
+                <span class="receipt-value">{{ student['email'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Course</span>
+                <span class="receipt-value">{{ payment['course'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Branch</span>
+                <span class="receipt-value">{{ payment['branch'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Payment Mode</span>
+                <span class="receipt-value">{{ payment['mode'] }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Payment Date</span>
+                <span class="receipt-value">{{ payment['paid_at'][:10] if payment['paid_at'] else 'N/A' }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Status</span>
+                <span class="badge badge-success">✅ {{ payment['status'] }}</span>
+            </div>
+
+            <div class="receipt-total">
+                <span class="receipt-total-label">Total Amount Paid</span>
+                <span class="receipt-total-amount">₹{{ "{:,}".format(payment['amount']) }}</span>
+            </div>
+        </div>
+
+        <div class="receipt-footer">
+            This is a computer-generated receipt. No signature required.
+        </div>
+    </div>
+
+    <div class="btn-group mt-3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button onclick="window.print()" class="btn btn-primary">🖨️ Print Receipt</button>
+        <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

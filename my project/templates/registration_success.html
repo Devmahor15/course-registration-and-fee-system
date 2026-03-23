@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<div style="max-width:500px;margin:4rem auto;text-align:center;">
+    <div style="font-size:4rem;margin-bottom:1rem;">🎓</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:0.75rem;">Registration Successful!</h1>
+    <p class="text-muted" style="margin-bottom:2rem;">Your course registration has been submitted successfully. Proceed to pay your fees.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/payment" class="btn btn-primary">Pay Fees Now →</a>
+        <a href="/dashboard" class="btn btn-outline">Go to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

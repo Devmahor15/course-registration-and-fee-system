@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .admin-nav a {
+        padding: 0.5rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        transition: all 0.2s;
+    }
+
+    .admin-nav a:hover, .admin-nav a.active {
+        border-color: var(--gold);
+        color: var(--gold);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+    <div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:1.75rem;">Admin Dashboard</h1>
+        <p class="text-muted">Manage admissions & students</p>
+    </div>
+    <a href="/logout" class="btn btn-danger">Logout</a>
+</div>
+
+<div class="admin-nav">
+    <a href="/admin_dashboard" class="active">📊 Overview</a>
+    <a href="/admin_students">👥 Students</a>
+</div>
+
+<!-- Stats -->
+<div class="grid-4" style="margin-bottom:2rem;">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.students }}</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.registrations }}</div>
+        <div class="stat-label">Registrations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.payments }}</div>
+        <div class="stat-label">Payments</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">₹{{ "{:,.0f}".format((stats.total_revenue or 0) / 1000) }}K</div>
+        <div class="stat-label">Total Revenue</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <!-- Recent Students -->
+    <div class="card">
+        <div class="card-title">👥 Recent Students</div>
+        {% if recent_students %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in recent_students %}
+                    <tr>
+                        <td><strong>{{ s['name'] }}</strong></td>
+                        <td class="text-muted">{{ s['email'] }}</td>
+                        <td class="text-muted">{{ s['created_at'][:10] if s['created_at'] else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No students yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Recent Payments -->
+    <div class="card">
+        <div class="card-title">💳 Recent Payments</div>
+        {% if recent_payments %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Student</th><th>Amount</th><th>Mode</th></tr>
+                </thead>
+                <tbody>
+                    {% for p in recent_payments %}
+                    <tr>
+                        <td><strong>{{ p['name'] }}</strong></td>
+                        <td class="text-gold">₹{{ "{:,}".format(p['amount']) }}</td>
+                        <td class="text-muted">{{ p['mode'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No payments yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

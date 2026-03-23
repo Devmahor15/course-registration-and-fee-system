@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        text-align: center;
+        padding: 5rem 1rem 4rem;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: rgba(201,168,76,0.12);
+        border: 1px solid rgba(201,168,76,0.3);
+        color: var(--gold);
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+        color: var(--text2);
+        font-size: 1.1rem;
+        max-width: 520px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+        margin-top: 4rem;
+    }
+
+    .feature-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-3px);
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p { color: var(--text2); font-size: 0.875rem; line-height: 1.5; }
+
+    .courses-section {
+        margin-top: 4rem;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .course-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .course-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .course-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .course-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .course-card .fee {
+        color: var(--gold);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 1rem 0;
+    }
+
+    .course-card ul {
+        list-style: none;
+        color: var(--text2);
+        font-size: 0.875rem;
+    }
+
+    .course-card ul li::before { content: "✦ "; color: var(--gold); }
+    .course-card ul li { margin-bottom: 0.3rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-tag">🎓 Admissions Open 2026</div>
+    <h1>Your Future Begins<br><span>Here</span></h1>
+    <p>Apply for BTech, MBA, and MTech programs. Take skill tests, register courses, and manage your entire admission journey online.</p>
+    <div class="hero-btns">
+        <a href="/register" class="btn btn-primary">Apply Now →</a>
+        <a href="/login" class="btn btn-outline">Student Login</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>Skill Assessment</h3>
+        <p>Take our adaptive skill test to get personalized course level recommendations.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Easy Registration</h3>
+        <p>Register for your preferred course and branch in just a few clicks.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Online Payment</h3>
+        <p>Pay your fees securely online via UPI, Net Banking, or Credit/Debit Card.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🧾</div>
+        <h3>Fee Receipt</h3>
+        <p>Download your official fee receipt instantly after successful payment.</p>
+    </div>
+</div>
+
+<div class="courses-section">
+    <h2 class="section-title">Programs Offered</h2>
+    <div class="course-cards">
+        <div class="course-card">
+            <h3>B.Tech</h3>
+            <p class="text-muted" style="font-size:0.875rem;">Bachelor of Technology</p>
+            <div class="fee">₹1,00,000 / year</div>
+            <ul>
+                <li>Computer Science</li>
+                <li>Mechanical Engineering</li>
+                <li>Civil Engineering</li>
+                <li>Electronics & Communication</li>
+            </ul>
+        </div>
+        <div class="course-card">
+            <h3>MBA</h3>
+            <p class="text-muted" style="font-size:0.875rem;">Master of Business Administration</p>
+            <div class="fee">₹80,000 / year</div>
+            <ul>
+                <li>Finance & Accounting</li>
+                <li>Human Resources</li>
+                <li>Marketing Management</li>
+                <li>Operations Management</li>
+            </ul>
+        </div>
+        <div class="course-card">
+            <h3>M.Tech</h3>
+            <p class="text-muted" style="font-size:0.875rem;">Master of Technology</p>
+            <div class="fee">₹90,000 / year</div>
+            <ul>
+                <li>Artificial Intelligence</li>
+                <li>Data Science</li>
+                <li>Cybersecurity</li>
+                <li>Cloud Computing</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

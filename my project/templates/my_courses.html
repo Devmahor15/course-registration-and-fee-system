@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Courses{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🎓 My Courses</h1>
+    <p>Your registered programs</p>
+</div>
+
+{% if courses %}
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Branch</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th>Registered On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td><strong>{{ c['course'] }}</strong></td>
+                    <td>{{ c['branch'] }}</td>
+                    <td class="text-gold">₹{{ "{:,}".format(c['fee']) }}</td>
+                    <td>
+                        {% if c['status'] == 'Paid' %}
+                            <span class="badge badge-success">✅ Paid</span>
+                        {% else %}
+                            <span class="badge badge-warning">⏳ Pending</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted">{{ c['registered_at'][:10] if c['registered_at'] else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card text-center">
+    <div style="font-size:3rem;margin-bottom:1rem;">📭</div>
+    <p class="text-muted" style="margin-bottom:1.5rem;">No courses registered yet.</p>
+    <a href="/course_registration" class="btn btn-primary">Register Now</a>
+</div>
+{% endif %}
+{% endblock %}

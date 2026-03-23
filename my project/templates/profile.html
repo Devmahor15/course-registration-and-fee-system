@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Profile</h1>
+    <p>Update your personal information</p>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-title">👤 Personal Details</div>
+        <form method="POST" action="/profile">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" value="{{ user.name }}" disabled style="opacity:0.6;">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" value="{{ user.email }}" disabled style="opacity:0.6;">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" name="phone" class="form-control" value="{{ user.phone or '' }}" placeholder="10-digit mobile number">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-control">
+                    <option value="">Select Gender</option>
+                    <option value="Male" {% if user.gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if user.gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if user.gender == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" name="dob" class="form-control" value="{{ user.dob or '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control" rows="3" placeholder="Your full address">{{ user.address or '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Highest Qualification</label>
+                <select name="qualification" class="form-control">
+                    <option value="">Select Qualification</option>
+                    <option value="10th" {% if user.qualification == '10th' %}selected{% endif %}>10th Pass</option>
+                    <option value="12th" {% if user.qualification == '12th' %}selected{% endif %}>12th Pass</option>
+                    <option value="Diploma" {% if user.qualification == 'Diploma' %}selected{% endif %}>Diploma</option>
+                    <option value="Graduation" {% if user.qualification == 'Graduation' %}selected{% endif %}>Graduation</option>
+                    <option value="Post Graduation" {% if user.qualification == 'Post Graduation' %}selected{% endif %}>Post Graduation</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+        </form>
+    </div>
+
+    <div>
+        <div class="card">
+            <div class="card-title">🔒 Account Info</div>
+            <div style="margin-bottom:1rem;">
+                <div class="info-label" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:0.25rem;">Student ID</div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);">#{{ user.id }}</div>
+            </div>
+            <div style="margin-bottom:1rem;">
+                <div class="info-label" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:0.25rem;">Member Since</div>
+                <div>{{ user.created_at[:10] if user.created_at else 'N/A' }}</div>
+            </div>
+            <hr class="divider">
+            <p style="color:var(--text2);font-size:0.85rem;">To change your password, please contact the admin office.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

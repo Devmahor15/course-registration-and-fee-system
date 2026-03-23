@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Select Course{% endblock %}
+
+{% block content %}
+<div style="max-width:500px;margin:3rem auto;">
+    <div class="page-header text-center">
+        <h1>🧪 Skill Assessment</h1>
+        <p>Select the course you want to be assessed for</p>
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Select Course</label>
+                <select name="course" class="form-control" required>
+                    <option value="">-- Choose a Course --</option>
+                    <option value="BTech">B.Tech (Bachelor of Technology)</option>
+                    <option value="MBA">MBA (Master of Business Administration)</option>
+                    <option value="MTech">M.Tech (Master of Technology)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Start Test →</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

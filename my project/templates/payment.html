@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block title %}Fee Payment{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-wrap { max-width: 520px; margin: 2rem auto; }
+
+    .fee-summary {
+        background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+        border: 1px solid rgba(201,168,76,0.3);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .fee-amount {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: var(--gold);
+        line-height: 1;
+    }
+
+    .payment-modes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .mode-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-size: 0.9rem;
+    }
+
+    .mode-label:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+    .mode-label:has(input:checked) { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold); }
+    .mode-label input { accent-color: var(--gold); }
+    .mode-icon { font-size: 1.25rem; }
+
+    .extra-fields {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .hint-text { font-size: 0.75rem; color: var(--text2); margin-top: 0.3rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-wrap">
+    <div class="page-header">
+        <h1>💳 Fee Payment</h1>
+        <p>Complete your admission by paying the course fee</p>
+    </div>
+
+    <div class="fee-summary">
+        <div style="color:var(--text2);font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">
+            {{ registration['course'] }} — {{ registration['branch'] }}
+        </div>
+        <div class="fee-amount">Rs.{{ "{:,}".format(registration['fee']) }}</div>
+        <div style="color:var(--text2);font-size:0.85rem;margin-top:0.5rem;">Annual Fee</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Select Payment Mode</div>
+
+        <form method="POST" id="payForm" onsubmit="return validateForm()">
+            <div class="payment-modes">
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="UPI" required onchange="showFields('upi')">
+                    <span class="mode-icon">📱</span> UPI
+                </label>
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="Net Banking" onchange="showFields('netbanking')">
+                    <span class="mode-icon">🏦</span> Net Banking
+                </label>
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="Credit Card" onchange="showFields('card')">
+                    <span class="mode-icon">💳</span> Credit Card
+                </label>
+                <label class="mode-label">
+                    <input type="radio" name="mode" value="Debit Card" onchange="showFields('card')">
+                    <span class="mode-icon">🏧</span> Debit Card
+                </label>
+            </div>
+
+            <!-- UPI Fields -->
+            <div id="upi-fields" class="extra-fields" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label">UPI ID *</label>
+                    <input type="text" name="upi_id" id="upi_id" class="form-control"
+                           placeholder="yourname@paytm / @gpay / @phonepe">
+                    <p class="hint-text">Example: 9876543210@paytm, rahul@gpay, name@ybl</p>
+                </div>
+            </div>
+
+            <!-- Card Fields -->
+            <div id="card-fields" class="extra-fields" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label">Card Number *</label>
+                    <input type="text" name="card_number" id="card_number" class="form-control"
+                           placeholder="XXXX  XXXX  XXXX  XXXX" maxlength="19">
+                    <p class="hint-text">16-digit number printed on your card</p>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label class="form-label">Expiry Date *</label>
+                        <input type="text" name="expiry" id="expiry" class="form-control"
+                               placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">CVV *</label>
+                        <input type="password" name="cvv" id="cvv" class="form-control"
+                               placeholder="***" maxlength="3">
+                        <p class="hint-text">3 digits on back</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name on Card *</label>
+                    <input type="text" name="card_name" id="card_name" class="form-control"
+                           placeholder="As printed on your card">
+                </div>
+            </div>
+
+            <!-- Net Banking Fields -->
+            <div id="netbanking-fields" class="extra-fields" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label">Select Bank *</label>
+                    <select name="bank_name" id="bank_name" class="form-control">
+                        <option value="">-- Select Your Bank --</option>
+                        <option>State Bank of India</option>
+                        <option>HDFC Bank</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                        <option>Kotak Mahindra Bank</option>
+                        <option>Punjab National Bank</option>
+                        <option>Bank of Baroda</option>
+                        <option>Canara Bank</option>
+                        <option>Union Bank of India</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Net Banking User ID *</label>
+                    <input type="text" name="net_user_id" id="net_user_id" class="form-control"
+                           placeholder="Your net banking user ID / customer ID">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.5rem;">
+                Confirm & Pay Rs.{{ "{:,}".format(registration['fee']) }} -->
+            </button>
+        </form>
+    </div>
+
+    <p class="text-muted text-center mt-2" style="font-size:0.8rem;">
+        Simulated payment -- koi real transaction nahi hogi
+    </p>
+</div>
+
+<script>
+    function showFields(type) {
+        document.querySelectorAll('.extra-fields').forEach(el => el.style.display = 'none');
+        ['upi_id','card_number','expiry','cvv','card_name','bank_name','net_user_id'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.removeAttribute('required');
+        });
+
+        if (type === 'upi') {
+            document.getElementById('upi-fields').style.display = 'block';
+            document.getElementById('upi_id').setAttribute('required', true);
+        } else if (type === 'card') {
+            document.getElementById('card-fields').style.display = 'block';
+            ['card_number','expiry','cvv','card_name'].forEach(id =>
+                document.getElementById(id).setAttribute('required', true));
+        } else if (type === 'netbanking') {
+            document.getElementById('netbanking-fields').style.display = 'block';
+            ['bank_name','net_user_id'].forEach(id =>
+                document.getElementById(id).setAttribute('required', true));
+        }
+    }
+
+    // Card number auto-format: XXXX XXXX XXXX XXXX
+    document.getElementById('card_number').addEventListener('input', function () {
+        let val = this.value.replace(/\D/g, '').substring(0, 16);
+        let parts = val.match(/.{1,4}/g);
+        this.value = parts ? parts.join('  ') : val;
+    });
+
+    // Expiry auto-format: MM/YY
+    document.getElementById('expiry').addEventListener('input', function () {
+        let val = this.value.replace(/\D/g, '').substring(0, 4);
+        if (val.length >= 3) val = val.substring(0,2) + '/' + val.substring(2);
+        this.value = val;
+    });
+
+    function validateForm() {
+        const mode = document.querySelector('input[name="mode"]:checked');
+        if (!mode) { alert('Koi payment mode select karein!'); return false; }
+        return true;
+    }
+</script>
+{% endblock %}
